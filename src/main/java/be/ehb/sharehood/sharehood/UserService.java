@@ -22,8 +22,11 @@ public class UserService {
         if (existing.isPresent()) {
             throw new IllegalArgumentException("Email already in use");
         }
-
         return repository.save(user);
+    }
+
+    public boolean login(String email, String password) {
+        return repository.findByEmailAndPassword(email, password).isPresent();
     }
 
     public List<String> getAllEmailsUppercase() {
@@ -33,4 +36,13 @@ public class UserService {
                 .map(String::toUpperCase)
                 .collect(Collectors.toList());
     }
+
+    public Optional<User> findByEmail(String email) {
+        return repository.findByEmail(email);
+    }
+
+    public Optional<User> findById(Long id) {
+        return repository.findById(id);
+    }
+
 }
